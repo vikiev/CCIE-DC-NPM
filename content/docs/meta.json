@@ -1,0 +1,13 @@
+{
+  "title": "CCIE Data Center",
+  "pages": [
+    "index",
+    "study-plan",
+    "01-network",
+    "02-compute",
+    "03-storage",
+    "04-automation",
+    "05-aci",
+    "06-assurance"
+  ]
+}

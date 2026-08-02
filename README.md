@@ -1,45 +1,91 @@
-# ccie_dc
+# CCIE Data Center — Documentation Site
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+A documentation website built with [Fumadocs](https://fumadocs.dev) (Next.js + MDX)
+for the **CCIE Data Center v3.1** lab exam curriculum. It consolidates the full
+study material into a searchable, organized site.
 
-Run development server:
+> Built for CCIE Data Center candidates (350-601 DCCOR + 300-630 DCACI).
+
+## Content
+
+| Section | Topics |
+| ------- | ------ |
+| **Network** (30%) | L2 protocols (vPC, STP, LACP), L3 protocols (OSPF, BGP, IS-IS), VXLAN/EVPN, Multicast, QoS & Security, Segment Routing |
+| **Compute** (15%) | UCS B/C/X-Series, VMware vSphere, Containers/Kubernetes |
+| **Storage Networking** (15%) | Fibre Channel, FCoE, NVMe-oF, iSCSI, MDS 9000 |
+| **Automation & Programmability** (15%) | Python (NX-OS), Ansible, Terraform, NX-OS APIs |
+| **ACI** (15%) | Fabric architecture, policy model, L3Out, VMM/Service Graph/Multi-site, troubleshooting |
+| **Assurance & Operations** (10%) | Telemetry, NDFC/DCNM, monitoring |
+
+Plus a **20-week study plan** and an overview/blueprint page.
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) 18+ (Node 22 recommended) — includes `npm`
 
 ```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+node --version
+npm --version
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+## Getting Started
 
-## Explore
+```bash
+# 1. Clone the repo
+git clone https://github.com/vikiev/CCIE-DC-NPM.git
+cd CCIE-DC-NPM
 
-In the project, you can see:
+# 2. Install dependencies (first time, or after pulling new deps)
+npm install
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+# 3. Start the development server
+npm run dev
+```
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+Open **http://localhost:3000** in your browser.
 
-### Fumadocs MDX
+- Landing page: http://localhost:3000
+- Documentation: http://localhost:3000/docs
+- Stop the server with `Ctrl+C`.
 
-Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro) in `lib/source.ts`.
+## Production Build
 
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
+```bash
+npm run build
+npm start
+```
+
+## Note on Syntax Highlighting
+
+The content is very code-heavy (hundreds of config/JSON/YAML blocks). To keep the
+**dev server** fast and stable, syntax highlighting is disabled in development and
+enabled in the **production build**. So:
+
+- `npm run dev` → plain code blocks (fast, low memory)
+- `npm run build && npm start` → fully syntax-highlighted code blocks
+
+This is configured in `source.config.ts`.
+
+## Project Structure
+
+| Path | Description |
+| ---- | ----------- |
+| `content/docs/index.mdx` | Landing page (blueprint + table of contents) |
+| `content/docs/study-plan.mdx` | 20-week study plan |
+| `content/docs/01-network/` … `06-assurance/` | One folder per exam domain |
+| `content/docs/<folder>/meta.json` | Section title and page order |
+| `source.config.ts` | Fumadocs MDX compiler options |
+| `lib/source.ts` | Fumadocs content source (Macro API) |
+| `app/docs` | Documentation layout and pages |
+| `app/api/search/route.ts` | Search route handler |
+
+## Editing Content
+
+Pages live in `content/docs/` as `.mdx` files. Edit any file and the dev server
+hot-reloads. Page order and section titles are controlled by each folder's
+`meta.json`.
 
 ## Learn More
 
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+- [Fumadocs](https://fumadocs.dev)
+- [Next.js Documentation](https://nextjs.org/docs)
